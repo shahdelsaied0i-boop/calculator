@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+	<head>
+		<meta charset="UTF-8">
+			<meta name="viewport" content="width=device-width, initial-scale=1">
+				<title>المهمة 01 - آلة حاسبة تفاعلية</title>
+				<style>
+					*{box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
+					body{margin:0;background:#0b0b1a;color:#fff;min-height:100vh}
+					header{background:#12122b;padding:20px 30px;border-bottom:3px solid #ffc400}
+					header h1{margin:0;color:#ffc400;font-size:24px}
+					header p{margin:5px 0 0;color:#ccc;font-size:14px}
+					main{display:flex;justify-content:center;padding:40px 15px}
+					.calculator{background:#1a1a35;padding:25px;border-radius:20px;width:100%;max-width:380px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+					.calculator h2{text-align:center;color:#ffc400;font-size:14px;letter-spacing:1px;margin:0 0 15px}
+					#display{background:#0b0b1a;border-radius:12px;padding:25px 20px;font-size:40px;font-weight:bold;text-align:right;direction:ltr;min-height:95px;overflow:hidden;word-wrap:break-word}
+					.buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px;direction:ltr}
+					button{border:0;border-radius:12px;padding:18px 0;font-size:20px;cursor:pointer;background:#2a2a4a;color:#fff}
+					button:hover{opacity:.85}
+					.clear{background:#4a1f2b;color:#ff5c5c}
+					.operator{background:#4a3a1f;color:#ffc400}
+					.zero{grid-column:span 2}
+					.equals{grid-column:span 4;background:#ffc400;color:#000;font-weight:bold}
+					footer{max-width:900px;margin:0 auto 30px;background:#151515;border:1px solid #333;border-radius:12px;padding:18px 20px;color:#ccc;font-size:14px;line-height:2}
+					footer h3{color:#ffc400;margin:0 0 8px;font-size:16px}
+					kbd{background:#2a2a4a;padding:2px 8px;border-radius:5px;color:#fff;direction:ltr;display:inline-block}
+				</style>
+			</head>
+	<body>
+		<header>
+			<h1>المهمة 01 - آلة حاسبة تفاعلية</h1>
+			<p>الأسبوع 08 — أساسيات JavaScript</p>
+		</header>
+
+		<main>
+			<div class="calculator">
+				<h2>آلة حاسبة بلغة JAVASCRIPT</h2>
+				<div id="display">0</div>
+				<div class="buttons">
+					<button class="clear" onclick="clearDisplay()">C</button>
+					<button class="clear" onclick="deleteLast()">⌫</button>
+					<button class="operator" onclick="appendValue('%')">%</button>
+					<button class="operator" onclick="appendValue('/')">÷</button>
+
+					<button onclick="appendValue('7')">7</button>
+					<button onclick="appendValue('8')">8</button>
+					<button onclick="appendValue('9')">9</button>
+					<button class="operator" onclick="appendValue('*')">×</button>
+
+					<button onclick="appendValue('4')">4</button>
+					<button onclick="appendValue('5')">5</button>
+					<button onclick="appendValue('6')">6</button>
+					<button class="operator" onclick="appendValue('-')">−</button>
+
+					<button onclick="appendValue('1')">1</button>
+					<button onclick="appendValue('2')">2</button>
+					<button onclick="appendValue('3')">3</button>
+					<button class="operator" onclick="appendValue('+')">+</button>
+
+					<button class="zero" onclick="appendValue('0')">0</button>
+					<button onclick="appendValue('.')">.</button>
+					<button class="operator" onclick="appendValue('00')">00</button>
+
+					<button class="equals" onclick="calculate()">=</button>
+				</div>
+			</div>
+		</main>
+
+		<footer>
+			<h3>اختصارات لوحة المفاتيح</h3>
+			استخدم <kbd>0-9</kbd> لإدخال الأرقام، و <kbd>+ - * /</kbd> للعمليات الحسابية، و <kbd>Enter</kbd> أو <kbd>=</kbd> لحساب النتيجة، و <kbd>Escape</kbd> للمسح، و <kbd>Backspace</kbd> لحذف آخر رقم.
+		</footer>
+
+		<script>
+			let display = document.getElementById('display');
+			let expression = '';
+			function updateDisplay(){
+			display.textContent = expression === '' ? '0' : expression.replaceAll('*','×').replaceAll('/','÷').replaceAll('-','−');
+			}
+			function appendValue(value){
+			if(expression === 'Error'){expression = '';}
+			expression += value;
+			updateDisplay();
+			}
+			function clearDisplay(){
+			expression = '';
+			updateDisplay();
+			}
+			function deleteLast(){
+			expression = expression.slice(0,-1);
+			updateDisplay();
+			}
+			function calculate(){
+			try{
+			let result = eval(expression);
+			if(result === undefined || result === Infinity || result === -Infinity || isNaN(result)){
+			expression = 'Error';
+			}else{
+			expression = String(Math.round(result * 100000000) / 100000000);
+			}
+			}catch{
+			expression = 'Error';
+			}
+			updateDisplay();
+			}
+			document.addEventListener('keydown', function(event){
+			if(event.key >= '0' && event.key <= '9'){appendValue(event.key);}
+			else if(event.key === '+' || event.key === '-' || event.key === '*' || event.key === '/' || event.key === '%' || event.key === '.'){appendValue(event.key);}
+			else if(event.key === 'Enter' || event.key === '='){event.preventDefault();calculate();}
+			else if(event.key === 'Escape'){clearDisplay();}
+			else if(event.key === 'Backspace'){deleteLast();}
+			});
+		</script>
+	</body>
+</html>
